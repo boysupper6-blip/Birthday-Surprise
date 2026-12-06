@@ -70,3 +70,48 @@ body:after{width:300px;height:300px;background:#9d7aa8;right:-140px;bottom:10%;a
 @keyframes heartBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.18)}24%{transform:scale(1)}}
 @media(max-width:560px){.memory-ticket{margin:22px auto;padding:16px 18px}.ticket-perforation{margin-left:-18px;margin-right:-18px}}
 @media(prefers-reduced-motion:reduce){.memory-ticket,.memory-ticket:before,.ticket-star,.ticket-cloud,.ticket-heart{animation:none!important}}
+
+
+/* Dreamier, more cinematic night-sky atmosphere */
+body{
+  background-size:160% 160%;
+  animation:nightDrift 28s ease-in-out infinite alternate;
+}
+.stars{
+  opacity:.38;
+  animation:starField 18s ease-in-out infinite alternate;
+}
+.screen:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:min(78vw,680px);
+  height:min(78vw,680px);
+  left:50%;
+  top:48%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle, #d88ca51a 0%, #a98bb00d 34%, transparent 68%);
+  filter:blur(12px);
+  animation:screenHalo 11s ease-in-out infinite alternate;
+}
+.cute-floaters span{
+  text-shadow:0 0 16px #f3a9c955;
+}
+@keyframes nightDrift{
+  0%{background-position:0% 30%}
+  50%{background-position:65% 60%}
+  100%{background-position:100% 25%}
+}
+@keyframes starField{
+  0%{opacity:.24;background-position:10px 20px,50px 70px}
+  100%{opacity:.48;background-position:34px 4px,18px 92px}
+}
+@keyframes screenHalo{
+  from{opacity:.45;transform:translate(-50%,-50%) scale(.88)}
+  to{opacity:1;transform:translate(-50%,-50%) scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  body,.stars,.screen:before{animation:none!important}
+}
